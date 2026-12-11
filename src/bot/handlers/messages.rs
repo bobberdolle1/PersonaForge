@@ -234,14 +234,13 @@ pub async fn handle_message(bot: Bot, msg: Message, state: AppState) -> Response
         true
     } else if chat_settings.reply_mode == "all_messages" {
         // In "all_messages" mode, reply with probability
-        use rand::Rng;
         let probability = db::get_config_f64(&state.db_pool, "random_reply_probability", state.config.random_reply_probability).await;
         if probability <= 0.0 {
             false
         } else if probability >= 1.0 {
             true
         } else {
-            rand::rng().random::<f64>() < probability
+            rand::random::<f64>() < probability
         }
     } else {
         // For "mention_only" mode, check if bot is mentioned by @username
